@@ -2,7 +2,7 @@
 /**
 * Resolver to connect plugins to system events for TableOfContents extra
 *
-* Copyright 2014-2025 Bob Ray <https://bobsguides.com>
+* Copyright 2025 Bob Ray <https://bobsguides.com>
 * Created on 08-22-2025
 *
  * TableOfContents is free software; you can redistribute it and/or modify it under the

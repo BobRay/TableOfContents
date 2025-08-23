@@ -2,7 +2,7 @@
 /**
  * plugins transport file for TableOfContents extra
  *
- * Copyright 2014-2025 Bob Ray <https://bobsguides.com>
+ * Copyright 2025 Bob Ray <https://bobsguides.com>
  * Created on 08-22-2025
  *
  * @package tableofcontents
@@ -31,7 +31,7 @@ $plugins[1]->fromArray(array (
   'property_preprocess' => false,
   'name' => 'TableOfContents',
   'description' => 'Add Table of Contents to Resource on save',
-  'properties' =>
+  'properties' => 
   array (
   ),
   'disabled' => false,

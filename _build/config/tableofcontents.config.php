@@ -23,7 +23,7 @@ $components = array(
     'authorUrl' => 'https://bobsguides.com',
     'authorSiteName' => "Bob's Guides",
     'packageDocumentationUrl' => 'https://bobsguides.com/tableofcontents-tutorial.html',
-    'copyright' => '2014-2025',
+    'copyright' => '2025',
 
     /* no need to edit this except to change format */
     'createdon' => date("m-d-Y"),
