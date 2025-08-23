@@ -170,7 +170,7 @@ $components = array(
                 'category' => 'TableOfContents',
                 'description' => 'Add Table of Contents to Resource on save',
                 'events' => array(
-                    'OnBeforeDocFormSave' => array(
+                    'OnDocFormSave' => array(
                         'priority' => '0',
                         'group' => 'plugins',
                     ),

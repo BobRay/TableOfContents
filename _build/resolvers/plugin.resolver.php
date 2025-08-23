@@ -78,7 +78,7 @@ switch ($options[xPDOTransport::PACKAGE_ACTION]) {
         $intersects = array (
             0 =>  array (
                 'pluginid' => 'TableOfContents',
-                'event' => 'OnBeforeDocFormSave',
+                'event' => 'OnDocFormSave',
                 'priority' => '0',
                 'propertyset' => '0',
             ),
