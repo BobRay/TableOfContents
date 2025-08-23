@@ -2,7 +2,7 @@
 /**
  * TableOfContents plugin for TableOfContents extra
  *
- * Copyright 2014-2025 Bob Ray <https://bobsguides.com>
+ * Copyright 2025 Bob Ray <https://bobsguides.com>
  * Created on 08-22-2025
  *
  * TableOfContents is free software; you can redistribute it and/or modify it under the
@@ -36,3 +36,22 @@
  **/
 
 /* Code goes here */
+
+$token = $modx->getOption('toc_token', null);
+/** @var modResource $resource */
+
+$content = $resource->getContent();
+
+/*  Abort if no toc token */
+if (strpos($content, $token) === false) {
+    return '';
+}
+
+require 'C:\xampp\htdocs\addons\assets\mycomponents\tableofcontents\core\components\tableofcontents\model\tableofcontents\tableofcontents.class.php';
+
+$toc = new TableOfContents($modx, $scriptProperties);
+$toc->init($content);
+$newContent = $toc->process();
+$resource->setContent($newContent);
+$resource->save();
+return;
