@@ -3,7 +3,7 @@ TableOfContents
 
 
 Author: Bob Ray <https://bobsguides.com>
-Copyright 2014-2025 Bob Ray
+Copyright 2025 Bob Ray
 
 Official Documentation: https://bobsguides.com/tableofcontents-tutorial.html
 
