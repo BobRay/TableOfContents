@@ -75,6 +75,14 @@ class TableOfContents {
     public function createToc($modx, $matches): string {
         $i = 0;
         $toc = array();
+
+        $chunk = $this->getChunk('TocRowTpl');
+        if (!empty($chunk)) {
+            $lineTpl = $chunk->getContent();
+        } else {
+            return ('Failed to get chunk TocRowTpl');
+        }
+
         foreach ($matches[2] as $match) {
             $replacements = array(
                 '[[+href]]' => $matches[3][$i],
@@ -83,8 +91,8 @@ class TableOfContents {
                 '[[+heading]]' => $matches[2][$i],
             );
 
-            $line = $modx->getObject('modChunk', array('name' => 'TocRowTpl'))->getContent();
-            $line = $this->strReplaceAssoc($replacements, $line);
+
+            $line = $this->strReplaceAssoc($replacements, $lineTpl);
 
             $toc[] = $line;
 
@@ -107,6 +115,22 @@ class TableOfContents {
         return $text;
     }
 
+    public function getChunk($name) : object | null {
+        $chunk = null;
+
+        /* Try custom chunk first */
+        $chunkName = 'My' . $name;
+        $chunk = $this->modx->getObject($this->prefix . 'modChunk', array('name' => 'My' . $name));
+
+        /* Try standard name */
+        $chunkName = $name;
+        if (empty ($chunk)) {
+            $chunk = $this->modx->getObject($this->prefix . 'modChunk', array('name' => $name));
+        }
+
+        return $chunk;
+    }
+
     public function process(): string {
         $token = $this->modx->getOption('toc_token', null);
         $matches = $this->getHeadings($this->content);
@@ -120,10 +144,15 @@ class TableOfContents {
         /* $matches[3] now contains the slugified anchors */
 
         /* Get outer Tpl */
-        $tocOuter = $this->modx->getObject('modChunk', array('name' => 'TocOuterTpl'))->getContent();
-        $toc = $this->createToc($this->modx, $matches);
+        $tocOuter = $this->getChunk( 'TocOuterTpl');
+        if (! empty ($tocOuter)) {
+            $tocOuter = $tocOuter->getContent();
+            $toc = $this->createToc($this->modx, $matches);
 
-        $fullToc = str_replace('[[+toc]]', $toc, $tocOuter);
+            $fullToc = str_replace('[[+toc]]', $toc, $tocOuter);
+        } else {
+            $fullToc = 'Could not find Outer Tpl chunk';
+        }
 
         /* replace token with Completed Table of Contents */
         $this->content = str_replace($token, $fullToc, $this->content);
