@@ -8,6 +8,6 @@ TableOfContents Extra for MODX Revolution
 
 **Bugs and Requests** [TableOfContents Issues](https://github.com/BobRay/TableOfContents/issues)
 
-**Questions about using [[+PackageName]]** [MODX Forums](https://forums.modx.com)
+**Questions about using TableOfContents** [MODX Community](https://community.modx.com)
 
 TableOfContents project for MyComponent extra

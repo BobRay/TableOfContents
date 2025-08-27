@@ -9,6 +9,6 @@ Official Documentation: https://bobsguides.com/tableofcontents-tutorial.html
 
 Bugs and Feature Requests: https://github.com:BobRay/TableOfContents
 
-Questions: https://forums.modx.com
+Questions: https://community.modx.com
 
 Created by MyComponent
