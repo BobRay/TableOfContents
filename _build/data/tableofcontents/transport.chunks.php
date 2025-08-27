@@ -53,7 +53,7 @@ $chunks[3] = $modx->newObject('modChunk');
 $chunks[3]->fromArray(array (
   'id' => 3,
   'property_preprocess' => false,
-  'name' => 'tocCSS',
+  'name' => 'TocCSS',
   'description' => 'Chunk',
   'properties' => NULL,
 ), '', true, true);
