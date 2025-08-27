@@ -188,10 +188,19 @@ $components = array(
                 'category' => 'TableOfContents',
             ),
             'TocCSS' => array(
-                'name' => 'tocCSS',
+                'name' => 'TocCSS',
                 'category' => 'TableOfContents',
             )
         ),
+        'snippets' => array(
+            'TocInjectCSS' => array(
+                'name' => 'TocInjectCSS',
+                'category' => 'TableOfContents',
+                'description' => 'CSS for Table of Contents',
+
+            ),
+        ),
+
         'templates' => array(
         ),
         'templateVars' => array(
@@ -439,6 +448,7 @@ $components = array(
         'plugins',
         'chunks',
         'systemSettings',
+        'snippets',
     ),
     /*  Array  of resources to process. You can specify specific resources
         or parent (container) resources, or both.

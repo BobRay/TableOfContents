@@ -154,6 +154,18 @@ class TableOfContents {
             $fullToc = 'Could not find Outer Tpl chunk';
         }
 
+        $name = 'MyTocInjectCSS';
+        $snippet = $this->modx->getObject($this->prefix . 'modSnippet', array ('name' => $name));
+
+        if (!$snippet) {
+            $name = 'TocInjectCSS';
+            $snippet = $this->modx->getObject($this->prefix . 'modSnippet', array('name' => $name));
+        }
+
+        $tag = $snippet? "[[!{$name}]]" : '';
+
+
+        $fullToc = $tag . "\n" . $fullToc;
         /* replace token with Completed Table of Contents */
         $this->content = str_replace($token, $fullToc, $this->content);
 
